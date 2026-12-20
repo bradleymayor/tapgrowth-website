@@ -1,5 +1,5 @@
 (() => {
-  const form = document.querySelector('form[action^="https://formsubmit.co/"]');
+  const form = document.querySelector('form[action^="https://formspree.io/f/"]');
   if (!form) return;
   const button = form.querySelector('button[type="submit"]');
   let status = document.getElementById('contact-status');
@@ -18,12 +18,10 @@
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
       const data = new FormData(form);
-      data.set('_captcha','false');
-      const response = await fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'), {
+      const response = await fetch(form.action, {
         method:'POST', body:data, headers:{Accept:'application/json'}, signal:controller.signal
       });
-      const result = await response.json();
-      if (!response.ok || ![true,'true'].includes(result.success)) throw new Error('Submission not accepted');
+      if (!response.ok) throw new Error('Submission not accepted');
       form.reset();
       status.textContent = 'Thank you! We’ll get in touch soon.';
       button.textContent = 'Enquiry sent';
