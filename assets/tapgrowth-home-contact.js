@@ -21,7 +21,8 @@
     update('Sending your enquiry…');
     const controller = new AbortController();
     let timedOut = false;
-    const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 12000);
+    const slow = setTimeout(() => update('Still sending. Please keep this page open and don’t press Send again.'), 9000);
+    const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 75000);
     let finished = false;
     try {
       const endpoint = new URL(form.action);
@@ -39,17 +40,19 @@
         const target = new URL(returnTo, window.location.href);
         if (target.origin !== window.location.origin) throw new Error('redirect origin mismatch');
         finished = true;
-        update('Enquiry accepted. Opening the thank-you page…');
+        button.textContent = 'Thank you!';
+        update('Thank you! We’ll get in touch soon.');
         window.location.assign(target.href);
       } else {
         update('We couldn’t confirm that your enquiry was sent. Your details are still here.', true);
       }
     } catch {
       update(timedOut
-        ? 'The form took too long to respond. We couldn’t confirm delivery. Your details are still here.'
+        ? 'We couldn’t confirm delivery yet. Your message may still arrive. Please wait before sending again.'
         : 'We couldn’t confirm delivery. Your details are still here.', true);
     } finally {
       clearTimeout(timer);
+      clearTimeout(slow);
       form.removeAttribute('aria-busy');
       if (!finished) {
         sending = false;
