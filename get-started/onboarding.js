@@ -27,6 +27,8 @@
   const callbackFields = ['phone-field', 'time-field'].map(id => document.getElementById(id)).filter(Boolean);
   function syncSetupPreference() {
     const guided = preferences.some(option => option.checked && option.value === 'Guided setup call');
+    const inlineManager = document.getElementById('inline-manager');
+    if (inlineManager) inlineManager.hidden = guided;
     callbackFields.forEach(field => {
       field.hidden = !guided;
       field.querySelectorAll('input').forEach(input => { input.disabled = !guided; });
@@ -40,21 +42,22 @@
     }
   }));
   syncSetupPreference();
-  const copy = document.querySelector('.copy-email');
-  const copyStatus = document.getElementById('copy-status');
-  const email = document.getElementById('manager-email');
-  if (copy && copyStatus && email) copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(email.textContent.trim());
-      copyStatus.textContent = 'Email copied.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(email);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      copyStatus.textContent = 'Select and copy the email above.';
-    }
+  document.querySelectorAll('.copy-email').forEach(copy => {
+    const email = document.getElementById(copy.dataset.emailId);
+    const copyStatus = document.getElementById(copy.dataset.statusId);
+    if (!email || !copyStatus) return;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email.textContent.trim());
+        copyStatus.textContent = 'Email copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        const selection = window.getSelection();
+        if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+        copyStatus.textContent = 'Select and copy the email above.';
+      }
+    });
   });
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById('form-status');

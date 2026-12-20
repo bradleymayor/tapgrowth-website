@@ -12,3 +12,6 @@
 .field[hidden]{display:none}
 @media(max-width:720px){.field input,.field textarea,.field select{font-size:16px}.step-grid p{font-size:14px}.manager-email strong{font-size:15px}.onboard-hero h1{font-size:clamp(35px,10vw,52px)}.onboard-hero p{font-size:16px}.submit-onboarding{min-height:50px}}
 @media(max-width:470px){.onboard-hero{padding:32px 0 24px}.onboard-steps{padding:20px 0!important}.onboard-content{padding-top:24px!important}.onboard-form-card,.guide-card,.security-card{padding:18px}.thanks-card .actions{width:100%;margin-top:22px}}
+
+/* Display the manager invitation at the point of choice. */
+.manager-email[hidden]{display:none!important}.inline-manager{margin:3px 0 0;padding:15px;border-color:#527ab1;background:#102642}.inline-manager>span{color:#cbdef8}.inline-manager>.field-hint{margin:12px 0 0;line-height:1.65}.inline-manager>.field-hint strong{font-size:inherit}.copy-status{font-size:12px;color:#a5cbff;margin:5px 0 0}.copy-status:empty{display:none}.inline-manager .text-link{min-height:36px;display:inline-flex;align-items:center;margin-top:5px}

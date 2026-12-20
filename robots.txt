@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tapgrowth.com.au/sitemap.xml

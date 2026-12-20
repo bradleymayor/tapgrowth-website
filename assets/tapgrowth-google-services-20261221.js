@@ -64,19 +64,5 @@
     });
     card.addEventListener('pointerleave', () => card.classList.remove('has-pointer'));
   });
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove('is-pending');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {threshold: 0.08});
-    document.querySelectorAll('.reveal').forEach(el => {
-      if (el.getBoundingClientRect().top > innerHeight) {
-        el.classList.add('is-pending'); observer.observe(el);
-      }
-    });
-  }
+  // Keep all content visible, including during fast scrolling.
 })();
