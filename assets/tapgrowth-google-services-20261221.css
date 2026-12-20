@@ -196,3 +196,34 @@ footer{padding:36px 0 24px}
 @media(prefers-reduced-motion:reduce){.pricing-card:hover{transform:none}}
 
 .alternative-contact{margin-top:12px}.alternative-contact a{color:#a5cbff;text-decoration:underline;text-underline-offset:3px}
+
+/* Launch polish: quiet customer links, touch-friendly controls and consistent contact page. */
+.inline-link,.customer-links a,.contact-shortcuts a{color:#a5cbff;text-decoration:underline;text-underline-offset:3px}
+.inline-link:hover,.customer-links a:hover,.contact-shortcuts a:hover{color:#fff}
+.customer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px;color:#8399b6;text-align:center}
+.customer-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.table-scroll-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 10px}
+.contact-page .contact{min-height:66vh;border-top:0}
+.contact-page .contact-intro h1{font-size:clamp(36px,5vw,53px);line-height:1.12;letter-spacing:-.04em;margin:0 0 16px}
+.contact-shortcuts{font-size:14px!important;line-height:1.8;margin-top:20px!important}
+.legal-content{max-width:790px;padding:64px 0 85px;min-height:65vh}
+.legal-content h1{font-size:clamp(35px,5vw,48px);letter-spacing:-.04em;line-height:1.15;margin:0 0 20px}
+.legal-content p{color:var(--muted);margin:0 0 18px}
+.legal-content .btn{margin-top:12px}
+@media(max-width:720px){
+  .nav-cta,.menu summary{min-height:44px}
+  .table-scroll-hint{display:block}
+  .contact-field input,.contact-field textarea{font-size:16px}
+  .customer-links{gap:0 12px}
+}
+@media(max-width:470px){
+  .category-bottom .btn{min-height:48px}
+  .customer-links{flex-direction:column;gap:0}
+  .customer-links>span{display:none}
+  .pricing-shared{margin-top:18px}
+  .contact-page .contact{padding-top:40px;padding-bottom:48px}
+  .legal-content{padding:40px 0 60px}
+  .contact-shortcuts{margin-top:12px!important}
+}
+@media(hover:none){.btn:hover,.pricing-card:hover,.service-card:hover{transform:none}.browser-mini,.phone-mini,.review-mini,.review-check,.loyalty-mini,.digital-mini{animation:none;will-change:auto}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}

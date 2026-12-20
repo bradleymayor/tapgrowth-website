@@ -22,6 +22,40 @@
       badge.hidden = true;
     }
   });
+  // Show only the callback fields that apply to the selected setup preference.
+  const preferences = [...form.querySelectorAll('input[name="Setup Preference"]')];
+  const callbackFields = ['phone-field', 'time-field'].map(id => document.getElementById(id)).filter(Boolean);
+  function syncSetupPreference() {
+    const guided = preferences.some(option => option.checked && option.value === 'Guided setup call');
+    callbackFields.forEach(field => {
+      field.hidden = !guided;
+      field.querySelectorAll('input').forEach(input => { input.disabled = !guided; });
+    });
+  }
+  preferences.forEach(option => option.addEventListener('change', () => {
+    syncSetupPreference();
+    if (option.checked && option.value === 'Email instructions') {
+      const guide = document.querySelector('.guide-details');
+      if (guide) guide.open = true;
+    }
+  }));
+  syncSetupPreference();
+  const copy = document.querySelector('.copy-email');
+  const copyStatus = document.getElementById('copy-status');
+  const email = document.getElementById('manager-email');
+  if (copy && copyStatus && email) copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      copyStatus.textContent = 'Email copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(email);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyStatus.textContent = 'Select and copy the email above.';
+    }
+  });
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById('form-status');
   const original = button.textContent;
