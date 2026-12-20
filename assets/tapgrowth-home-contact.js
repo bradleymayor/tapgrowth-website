@@ -28,7 +28,7 @@
     } catch (error) {
       status.textContent = error.name === 'AbortError' ? 'We couldn’t confirm delivery. Please email us directly before trying again.' : 'Your enquiry could not be confirmed. Please try again or email us directly.';
       const link = document.createElement('a');
-      link.href = 'mailto:Bradley_mayor@hotmail.com?subject=TapGrowth%20enquiry';
+      link.href = 'mailto:TapGrowthau@gmail.com?subject=TapGrowth%20enquiry';
       link.textContent = ' Email TapGrowth';
       link.style.color = '#a5cbff';
       status.append(link);
