@@ -6,7 +6,7 @@
   let sending = false;
   const update = (text, showEmail = false) => {
     status.textContent = text;
-    fallback.hidden = !showEmail;
+    fallback.hidden = false;
   };
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
