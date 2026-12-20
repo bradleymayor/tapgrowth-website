@@ -8,7 +8,7 @@
 .home-hero .hero-copy{margin:0;max-width:490px;line-height:1.65}
 .home-hero .actions{justify-content:flex-start;max-width:none;margin:28px 0 0}
 .home-hero-visual{margin:0;position:relative;border-radius:22px;overflow:hidden;isolation:isolate;border:1px solid #54719a;box-shadow:0 24px 70px rgba(0,0,0,.3);background:#10233f}
-.home-hero-visual img{display:block;width:100%;aspect-ratio:1.32;object-fit:cover;object-position:50% 50%}
+.home-hero-visual img{display:block;width:100%;height:auto;aspect-ratio:1.32;object-fit:cover;object-position:50% 50%}
 .home-hero-visual:after{content:"";position:absolute;inset:50% 0 0;z-index:0;pointer-events:none;background:linear-gradient(transparent,rgba(4,14,28,.68))}
 .home-hero-visual figcaption{position:absolute;z-index:1;bottom:17px;left:17px;right:17px;display:flex;align-items:center;gap:9px;color:#f4f7fc;font-weight:650;font-size:13px;text-shadow:0 2px 9px #000}
 .premium-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
